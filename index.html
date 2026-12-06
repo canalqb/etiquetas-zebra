@@ -71,11 +71,11 @@
   <meta name="robots" content="index, follow">
   <meta name="google-site-verification" content="xbqqUAyX_ZUwfEdi1Vb981vW_hBRdaYpJzJpHEAv6tY" />
   <meta name="theme-color" content="#0d6efd">
-  <link rel="canonical" href="https://canalqb.github.io/etiquetas-zebra/">
+  <link rel="canonical" href="https://zebra.canalqb.com.br/">
   <meta property="og:title" content="CanalQb Impressão em Zebras">
   <meta property="og:description" content="Crie e imprima etiquetas para impressoras Zebra com QR Code, código de barras e editor visual — direto do navegador.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://canalqb.github.io/etiquetas-zebra/">
+  <meta property="og:url" content="https://zebra.canalqb.com.br/">
   <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="CanalQb Impressão em Zebras">
@@ -12137,7 +12137,7 @@
        configurado uma única vez pelo desenvolvedor — o usuário final não
        precisa criar o dele. Client ID OAuth NÃO é segredo (é validado pelo
        Google pela origem JavaScript autorizada); o Client Secret NUNCA vai
-       no código do navegador. Origem autorizada: https://canalqb.github.io */
+       no código do navegador. Origens autorizadas: https://canalqb.github.io e https://zebra.canalqb.com.br (cadastrar as duas no cliente OAuth do Google Cloud) */
     var GS_CLIENT_ID_PROJETO = "686748375741-su504he100nrogd9u1ibgsaho6u8qv9k.apps.googleusercontent.com";
     var GS_SCOPE_PROJETO = "https://www.googleapis.com/auth/spreadsheets.readonly";
     /* Token de acesso: SOMENTE em memória (pedido 1.182 / googlesheet.txt §7 —
@@ -12190,14 +12190,14 @@
        válido; usado pelo botão e pela leitura de planilhas privadas. */
     function gsConectar(quandoPronto) {
       if (location.protocol === "file:") {
-        notify("O login do Google não funciona abrindo o arquivo direto do disco (file://). Abra o app via http(s): https://canalqb.github.io ou http://localhost.", "danger");
+        notify("O login do Google não funciona abrindo o arquivo direto do disco (file://). Abra o app via https://zebra.canalqb.com.br (ou https://canalqb.github.io, http://localhost).", "danger");
         return;
       }
       if (!(window.google && window.google.accounts && window.google.accounts.oauth2)) {
         notify("Biblioteca da Google ainda está carregando — aguarde alguns segundos e tente de novo.", "warning");
         return;
       }
-      if (location.origin !== "https://canalqb.github.io") {
+      if (!["https://canalqb.github.io", "https://zebra.canalqb.com.br"].includes(location.origin)) {
         notify("Atenção: se o Google recusar com Erro 400 origin_mismatch, registre a origem " + location.origin + " nas “Origens JavaScript autorizadas” do seu Client ID no Google Cloud Console.", "dark");
       }
       if (gsTokenValido()) { if (quandoPronto) quandoPronto(gsTokenMem.valor); return; }
@@ -12292,7 +12292,7 @@
       var clientId = gsClientIdEfetivo();
       if (!clientId) { importGsheetsJsonp(idPlan, gidPlan); return; }
       if (location.protocol === "file:") {
-        notify("Planilha privada: o login do Google não funciona em file:// — abra o app via http(s) (https://canalqb.github.io ou http://localhost).", "danger");
+        notify("Planilha privada: o login do Google não funciona em file:// — abra o app via https://zebra.canalqb.com.br (ou https://canalqb.github.io, http://localhost).", "danger");
         return;
       }
       if (!(window.google && window.google.accounts && window.google.accounts.oauth2)) {
