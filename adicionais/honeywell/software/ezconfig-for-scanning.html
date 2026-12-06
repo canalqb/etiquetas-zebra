@@ -3,387 +3,353 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>EZConfig for Scanning: configure seu scanner Honeywell no PC | @CanalQb</title>
-<meta name="description" content="Guia do EZConfig for Scanning 4.5.68 da Honeywell: download seguro, dispositivos compatíveis como o 8675i, correção do erro do Chrome e o falso positivo do antivírus explicado.">
+<title>EZConfig for Scanning: instale e corrija erros no Windows</title>
+<meta name="description" content="EZConfig for Scanning no Windows: baixe, instale, corrija o erro do Chrome e configure o Honeywell 8675i com segurança, passo a passo.">
 <meta name="author" content="@CanalQb">
-<meta property="og:title" content="EZConfig for Scanning: configure seu scanner Honeywell no PC">
-<meta property="og:description" content="Download seguro, correção do erro do Chrome e o falso positivo do antivírus explicados passo a passo.">
+<meta property="og:title" content="EZConfig for Scanning: instale e corrija erros no Windows">
+<meta property="og:description" content="EZConfig for Scanning no Windows: baixe, instale, corrija o erro do Chrome e configure o Honeywell 8675i com segurança, passo a passo.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://canalqb.github.io/etiquetas-zebra/adicionais/honeywell/software/ezconfig-for-scanning.html">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
 /* @CanalQb - Exclusive Design License 2026 */
-:root{--bg:#fff;--fg:#333;--fg2:#555;--bd:#e0e0e0;--ok:#28a745;--warn:#ffc107;--err:#d32f2f;--info:#2196f3;--card:#f9f9f9}
-@media (prefers-color-scheme:dark){:root{--bg:#181818;--fg:#e8e8e8;--fg2:#b5b5b5;--bd:#444;--card:#232323}}
-*{box-sizing:border-box}
+/* Página autônoma */
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.7;padding:0 16px 40px;max-width:900px;margin-inline:auto}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-a{color:var(--info)}
-.post_progress_bar{position:fixed;top:0;left:0;height:4px;background:var(--ok);width:0%;transition:width .1s;z-index:9999}
-.post_separator{border:0;border-top:1px solid var(--bd);margin:10px auto;width:95%}
-.post_center{text-align:center}
-.post_badge_leitura{display:inline-block;background:var(--card);border:1px solid var(--bd);color:var(--fg2);border-radius:20px;padding:6px 14px;font-size:.85rem;margin:14px 0 4px}
-.post_tldr{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--ok);border-radius:8px;padding:16px 18px;margin:22px 0}
-.post_tldr h2{margin:0 0 10px;font-size:1.05rem;color:var(--fg)}
-.post_tldr ul{margin:0;padding-left:20px;color:var(--fg2);font-size:.95rem}
-.post_tldr li{margin:6px 0}
-.post_disclaimer{background:rgba(33,150,243,.1);border-left:4px solid var(--info);padding:15px;border-radius:8px;color:var(--fg2);font-size:.9em;margin:20px 0}
-.post_alerta{background:rgba(255,193,7,.15);border-left:4px solid var(--warn);padding:15px;border-radius:8px;color:var(--fg2);font-size:.92em;margin:20px 0}
-.post_alerta_ok{background:rgba(40,167,69,.12);border-left:4px solid var(--ok);padding:15px;border-radius:8px;color:var(--fg2);font-size:.92em;margin:20px 0}
-h1{color:var(--fg);font-size:1.6rem;line-height:1.3;text-align:center;margin:18px 0 6px}
-h2{color:var(--fg);font-size:1.25rem;border-left:4px solid var(--ok);padding-left:12px;margin-top:44px;line-height:1.35}
-h3{color:var(--fg);font-size:1.05rem;margin-top:28px}
-p{color:var(--fg2)}
-.post_answer{color:var(--fg);font-size:1.02rem}
-.post_bucket{color:var(--fg);font-weight:600;margin:26px 0 10px;font-size:1.02rem}
-.post_cqb_terminal{background:#000!important;color:#4af626!important;padding:20px;border-radius:12px;border:2px solid #333;font-family:"Roboto Mono",monospace!important;font-size:.82rem;overflow-x:auto;position:relative}
+body{margin:0 auto;max-width:900px;padding:0 16px 40px;background:#fff;font-family:system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+@media (prefers-color-scheme:dark){body{background:#181818}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+img{max-width:100%;height:auto}
+.post_cqb_wrap{--fg:#333333;--fg2:#555555;--bd:#e0e0e0;--card:#f9f9f9;--ok:#28a745;--warn:#ffc107;--err:#d32f2f;--info:#2196f3;color:var(--fg);line-height:1.7;font-size:16px}
+@media (prefers-color-scheme:dark){.post_cqb_wrap{--fg:#e8e8e8;--fg2:#b8b8b8;--bd:#444;--card:#232323}}
+@media (prefers-reduced-motion:reduce){.post_cqb_wrap *{transition:none!important;animation:none!important}}
+.post_cqb_progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--ok);z-index:9999}
+.post_cqb_wrap h2{color:var(--fg);font-size:1.25rem;line-height:1.35;border-left:4px solid var(--ok);padding-left:12px;margin-top:44px}
+.post_cqb_wrap h3{color:var(--fg);font-size:1.05rem;margin-top:26px}
+.post_cqb_wrap p,.post_cqb_wrap li{color:var(--fg2)}
+.post_cqb_wrap a{color:var(--info)}
+.post_cqb_wrap :focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.post_cqb_center{text-align:center}
+.post_cqb_badge{display:inline-block;background:var(--card);border:1px solid var(--bd);color:var(--fg2);border-radius:20px;padding:6px 14px;font-size:.85rem}
+.post_cqb_tldr{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--ok);border-radius:8px;padding:16px 18px;margin:22px 0}
+.post_cqb_tldr h2{border:0;padding:0;margin:0 0 10px;font-size:1.05rem}
+.post_cqb_answer{color:var(--fg);font-size:1.02rem}
+.post_cqb_note{padding:15px;border-radius:8px;font-size:.92em;margin:20px 0;color:var(--fg2)}
+.post_cqb_note_info{background:rgba(33,150,243,.1);border-left:4px solid var(--info)}
+.post_cqb_note_warn{background:rgba(255,193,7,.15);border-left:4px solid var(--warn)}
+.post_cqb_note_ok{background:rgba(40,167,69,.12);border-left:4px solid var(--ok)}
+.post_cqb_video{margin:30px 0;text-align:center}
+.post_cqb_video iframe{border:none;border-radius:10px;max-width:100%;width:100%;aspect-ratio:16/9;height:auto}
+.post_cqb_quickfix,.post_cqb_refs{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:16px 20px;margin:30px 0}
+.post_cqb_quickfix h2,.post_cqb_refs h2{border:0;padding:0;margin-top:0}
+.post_cqb_table_wrap{overflow-x:auto;margin:18px 0}
+.post_cqb_table_wrap table{border-collapse:collapse;width:100%;font-size:.9rem}
+.post_cqb_table_wrap th,.post_cqb_table_wrap td{border:1px solid var(--bd);padding:10px 12px;text-align:left;color:var(--fg2)}
+.post_cqb_table_wrap th{background:var(--card);color:var(--fg)}
+.post_cqb_steps{padding:0;margin:16px 0;counter-reset:passo}
+.post_cqb_steps li{counter-increment:passo;list-style:none;position:relative;padding:14px 14px 14px 56px;margin-bottom:12px;border:1px solid var(--bd);border-radius:10px}
+.post_cqb_wrap ol.post_cqb_steps > li{list-style:none;padding:14px 14px 14px 56px;margin-bottom:12px}
+.post_cqb_steps li::before{content:counter(passo);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:#28a745;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.post_cqb_checklist{list-style:none;padding:0;margin:10px 0}
+.post_cqb_checklist li{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:.92em;line-height:1.5}
+.post_cqb_checklist li i{flex-shrink:0;margin-top:4px}
+.post_cqb_terminal{background:#000!important;color:#4af626!important;padding:20px;border-radius:12px;border:2px solid #333;font-family:'Roboto Mono',monospace!important;font-size:.82rem;overflow-x:auto;position:relative}
 .post_cqb_terminal *,.post_cqb_terminal span{color:#4af626!important;background:transparent!important;text-shadow:none!important}
 .post_cqb_terminal .comment{color:#888!important}
-.post_cqb_codeblock{background:#1a1a1a;color:#f8f8f2;font-family:"Roboto Mono",monospace!important;padding:20px;border-radius:8px;border-left:5px solid var(--warn);overflow-x:auto;font-size:.85rem;position:relative}
-.post_cqb_codeblock *{color:#f8f8f2!important;text-shadow:none!important}
-.post_copy_btn{position:absolute;top:8px;right:8px;background:#333;color:#fff;border:1px solid #555;border-radius:6px;padding:5px 10px;font-size:.72rem;cursor:pointer;min-height:32px;font-family:system-ui,sans-serif}
-.post_copy_btn:hover{background:#444}
-.post_table_wrap{overflow-x:auto;margin:18px 0}
-table{border-collapse:collapse;width:100%;font-size:.9rem;background:var(--card)}
-th,td{border:1px solid var(--bd);padding:10px 12px;text-align:left;color:var(--fg2)}
-th{background:var(--card);color:var(--fg);font-weight:700}
-.post_checklist{list-style:none;padding:0;margin:10px 0}
-.post_checklist li{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:.92em;color:var(--fg2);line-height:1.5}
-.post_checklist li i{flex-shrink:0;margin-top:4px}
-.post_download_btn{display:inline-flex;align-items:center;gap:10px;background:var(--ok);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:10px;margin:10px 0;min-height:48px;font-size:1rem}
-.post_download_btn:hover{background:#218838;color:#fff}
-.post_faq_container{margin:40px 0;padding:0}
-.post_faq_title{color:var(--fg);font-size:1.4rem;margin:30px 0 20px;border-left:4px solid var(--ok);padding-left:12px}
-.post_faq_item{margin:10px 0;border:1px solid var(--bd);border-radius:8px;overflow:hidden;background:var(--card)}
-.post_faq_question{padding:15px;background:var(--card);cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--fg);min-height:44px}
-.post_faq_question:hover{background:var(--bd)}
-.post_faq_question:focus-visible{outline:2px solid var(--ok);outline-offset:-2px}
-.post_faq_answer{padding:15px;background:var(--bg);color:var(--fg2);line-height:1.6}
-.post_faq_item[open] .post_faq_question{background:rgba(40,167,69,.12);color:var(--ok)}
-.post_refs{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:16px 20px;margin:34px 0}
-.post_refs h2{border:0;padding:0;margin:0 0 12px;font-size:1.15rem}
-.post_refs ul{margin:0;padding-left:20px;color:var(--fg2);font-size:.92rem}
-.post_refs li{margin:6px 0}
-.post_cta{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:20px;text-align:center;margin:34px 0 10px}
-.post_cta a.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ok);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:8px;min-height:48px}
-.post_assinatura{text-align:center;color:var(--fg2);font-size:.82rem;margin-top:18px}
-.post_toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;border-left:4px solid var(--ok);border-radius:8px;padding:10px 16px;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:10000}
-.post_toast.post_toast_show{opacity:1}
-img{max-width:100%;height:auto}
-:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.post_cqb_codeblock,.post_cqb_codeblock *{background:#1a1a1a!important;color:#f8f8f2!important;font-family:'Roboto Mono',monospace!important;text-shadow:none!important}
+.post_cqb_codeblock{padding:20px;border-radius:8px;border-left:5px solid #ffc107;overflow-x:auto;font-size:.85rem;position:relative;margin:14px 0}
+.post_copy_btn{position:absolute;top:8px;right:8px;min-height:44px;min-width:44px;background:#333!important;color:#fff!important;border:1px solid #555;border-radius:6px;padding:5px 10px;font-size:.72rem;cursor:pointer}
+.post_cqb_btn{display:inline-flex;align-items:center;gap:10px;background:var(--ok);color:#fff!important;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:10px;min-height:48px}
+.post_cqb_erro_card{border:1px solid var(--bd);border-left:4px solid var(--err);border-radius:8px;padding:6px 18px 12px;margin:16px 0;background:var(--card)}
+.post_cqb_faq_container{margin:30px 0}
+.post_cqb_faq_item{margin:10px 0;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.post_cqb_faq_question{padding:15px;background:var(--card);cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--fg);min-height:44px}
+.post_cqb_faq_answer{padding:15px;line-height:1.6}
+.post_cqb_faq_item[open] .post_cqb_faq_question{background:rgba(40,167,69,.12);color:var(--ok)}
+.post_cqb_cta{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:20px;text-align:center;margin:34px 0 10px}
+.post_cqb_sign{text-align:center;font-size:.82rem;margin-top:18px}
+.post_cqb_toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;border-left:4px solid #28a745;border-radius:8px;padding:10px 16px;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:10000}
+.post_cqb_toast.post_cqb_toast_show{opacity:1}
 </style>
 </head>
 <body>
-<div class="post_progress_bar" id="post_progress" role="presentation"></div>
-
-<hr class="post_separator">
-<p class="post_center">
-  <a href="https://www.youtube.com/channel/UCdOA_1KzXHIp3gmVyyYv2sg" rel="noopener noreferrer" target="_blank" title="Visite o @CanalQb no YouTube" style="font-size:1.2em;font-weight:bold;text-decoration:none;color:#28a745">@CanalQb no YouTube</a>
+<hr class="post_separator" style="border:0.5px solid #ccc;margin:10px auto;width:95%">
+<p style="text-align:center">
+  <a href="https://www.youtube.com/channel/UCdOA_1KzXHIp3gmVyyYv2sg" rel="noopener noreferrer" target="_blank" title="Visite @CanalQb no YouTube" style="font-size:1.2em;font-weight:bold;text-decoration:none;color:#28a745">@CanalQb no YouTube</a>
 </p>
-<hr class="post_separator">
+<hr class="post_separator" style="border:0.5px solid #ccc;margin:10px auto;width:95%">
 <div style="margin:20px 0;text-align:center">
-  <img alt="@CanalQb" fetchpriority="high" decoding="async" width="1280" height="400"
-    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAppgdjbwBxn27tGUch6DJBXRrlOAwk1V0ZTtHvEvlt0HoVsARJSfJDizdDRlmkLwKSxSRzbknK5L3jVKs364oRzgozNeD0Vv2aky1vk2QzrJh-O_sgDQEUXJxw5XHtmFNsmI5iv_ITOJcDfW7k6XtoTE9RgJiKZDW6ZTK41oAjDh7smDJMTC9E1h4YOfm/s2560/CanalQb.png"
-    style="border-radius:10px;max-width:100%;height:auto">
+  <img alt="@CanalQb" fetchpriority="high" decoding="async" width="1280" height="400" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAppgdjbwBxn27tGUch6DJBXRrlOAwk1V0ZTtHvEvlt0HoVsARJSfJDizdDRlmkLwKSxSRzbknK5L3jVKs364oRzgozNeD0Vv2aky1vk2QzrJh-O_sgDQEUXJxw5XHtmFNsmI5iv_ITOJcDfW7k6XtoTE9RgJiKZDW6ZTK41oAjDh7smDJMTC9E1h4YOfm/s2560/CanalQb.png" style="border-radius:10px;max-width:100%;height:auto">
 </div>
-<h1>EZConfig for Scanning: configure seu scanner Honeywell no PC</h1>
-<hr class="post_separator">
+<h1 style="text-align:center;color:#333333">EZConfig for Scanning: instale e corrija erros no Windows</h1>
+<hr class="post_separator" style="border:0.5px solid #ccc;margin:10px auto;width:95%">
 
-<p class="post_center"><span class="post_badge_leitura"><i class="fas fa-stopwatch" aria-hidden="true"></i> Leitura: ~9 min</span></p>
+<div class="post_cqb_wrap">
+<div class="post_cqb_progress" id="post_cqb_progress" role="presentation"></div>
 
-<section class="post_tldr" aria-label="Resumo executivo">
-<h2><i class="fas fa-bolt" aria-hidden="true"></i> TL;DR — Resumo Executivo</h2>
+<p class="post_cqb_center"><span class="post_cqb_badge"><i class="fas fa-stopwatch" aria-hidden="true"></i> Leitura: ~15 min</span></p>
+
+<section class="post_cqb_tldr" aria-label="Resumo executivo">
+<h2><i class="fas fa-bolt" aria-hidden="true"></i> TL;DR</h2>
 <ul>
-<li>O EZConfig for Scanning é o software oficial e gratuito da Honeywell para configurar scanners como o <strong>8675i</strong> direto no Windows: parâmetros, firmware, prefixos e sufixos, simbologias e cloning barcodes.</li>
-<li>A versão <strong>4.5.68</strong> roda no navegador e, no Chrome, exige abrir por um atalho com <strong>--allow-file-access-from-files</strong> — sem isso aparecem os erros "Unable to load the configuration file" e "EZCS configuration has been corrupted".</li>
-<li>O alerta de vírus na instalação é <strong>falso positivo</strong>: o software não tem certificado Microsoft. Baixe pelo encurtador <strong>canalqb.com.br/?c=ezconfig4_5_68</strong> (aponta para o arquivo oficial), instale como administrador e use o atalho criado pelo instalador.</li>
+<li><strong>O que é:</strong> o EZConfig for Scanning é a ferramenta gratuita da Honeywell para configurar leitores como o 8675i pelo PC: parâmetros, prefixos, sufixos, firmware e código de barras de clonagem.</li>
+<li><strong>O erro mais comum:</strong> a versão 4.5 abre no navegador e exige o Chrome iniciado com <strong>--allow-file-access-from-files</strong>; sem isso surgem as telas de erro "Unable to load the configuration file" e "EZCS configuration has been corrupted".</li>
+<li><strong>Decisão prática:</strong> baixe só do portal da Honeywell (com conta e Download Manager), instale como administrador e abra pelo atalho do instalador; use um perfil separado do Chrome se precisar criar o atalho à mão.</li>
 </ul>
 </section>
 
-<p class="post_disclaimer">
-  <i class="fas fa-circle-info" aria-hidden="true"></i> <strong>Nota Técnica:</strong> Este conteúdo tem fins exclusivamente educacionais. Os procedimentos descritos envolvem alterar uma configuração de segurança do navegador (acesso a arquivos locais) — faça apenas para usar o EZConfig e pelo atalho criado pelo instalador. O @CanalQb não se responsabiliza por danos, perdas ou bloqueios decorrentes do uso indevido.
-</p>
+<div class="post_cqb_video">
+<iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy" height="450" width="100%" src="https://www.youtube.com/embed/DUDla8Bya8M?autoplay=1&amp;mute=1&amp;origin=https://canalqb.com.br/&amp;controls=1&amp;rel=0&amp;enablejsapi=1&amp;cc_load_policy=1" title="Vídeo de @CanalQb: EZConfig for Scanning, instale e corrija erros no Windows" aria-label="Vídeo tutorial @CanalQb"></iframe>
+</div>
 
-<h3>O problema não é vírus — é uma flag do Chrome que ninguém te conta.</h3>
-<p>Você baixou o EZConfig da Honeywell, o Windows gritou "vírus detectado", o Chrome abriu uma tela branca com erro e você já estava prestes a jogar o scanner 8675i pela janela. Calma: o scanner está bem, o arquivo é legítimo e o erro do Chrome tem solução de 2 minutos. Neste guia você vai entender o que é o EZConfig, quais equipamentos ele suporta, por que o antivírus reclama, como carregar o software corretamente no navegador e como criar o atalho certo para nunca mais ver essa tela de erro.</p>
+<p class="post_cqb_note post_cqb_note_info"><i class="fas fa-circle-info" aria-hidden="true"></i> <strong>Nota Técnica:</strong> Scripts e automações têm fins exclusivamente educacionais. Teste sempre em ambiente controlado. @CanalQb não se responsabiliza por danos, perdas ou bloqueios decorrentes do uso indevido. Este guia mexe em uma proteção do navegador e em firmware de equipamento: leia o passo inteiro antes de executar.</p>
 
-<h2>O que é o EZConfig for Scanning e para que serve?</h2>
-<p class="post_answer">O EZConfig for Scanning é o utilitário oficial de configuração da Honeywell para Windows — sucessor do Visual Xpress e totalmente compatível com ele. Ele permite alterar parâmetros do leitor, atualizar firmware, testar o dispositivo e gerar cloning barcodes para replicar configurações entre scanners. É gratuito e distribuído pelo portal oficial de software da Honeywell.</p>
-<p>Na prática, o EZConfig é o "painel de controle" do seu scanner dentro do Windows. Em vez de imprimir dezenas de códigos de barras de programação (como fazemos no <a href="https://www.canalqb.com.br/search?q=codigo+de+barras" target="_blank" rel="noopener noreferrer">catálogo de comandos do 8675i</a> deste mesmo app), você conecta o leitor por USB e muda tudo pela tela: simbologias habilitadas, prefixo e sufixo dos dados, modo de interface, volume do bipe, padronização de dados enviados ao sistema e até a atualização de firmware do equipamento.</p>
-<p>Aqui no @CanalQb, validamos na bancada que o fluxo mais comum é: configurar um único scanner da forma exata que a operação precisa, gerar o <strong>cloning barcode</strong> (um código de barras que carrega toda a configuração) e colar esse código na parede — qualquer unidade nova é configurada em um único bip, sem abrir o EZConfig de novo. Para quem mantém frota de coletores em produção, isso economiza horas de configuração manual.</p>
-<p>O EZConfig também substituiu o antigo Visual Xpress: qualquer parâmetro que você configurava no programa legado funciona igual aqui, porque a Honeywell manteve compatibilidade total com os perfis antigos.</p>
+<p>Um único atalho de Chrome separa o EZConfig funcionando da tela branca. Quem baixa o utilitário da Honeywell costuma enfrentar três obstáculos em sequência: o alerta do Windows, a conta exigida no portal e o erro de carregamento no navegador. Cada um tem causa conhecida e solução curta, e mais adiante você vê qual é o único passo que quase ninguém executa na ordem certa.</p>
+
+<section class="post_cqb_quickfix" aria-label="Soluções rápidas">
+<h2><i class="fas fa-bolt" style="color:#ffc107" aria-hidden="true"></i> Quais são as soluções rápidas para os problemas mais comuns?</h2>
+<p>Os cinco problemas abaixo respondem pela maior parte dos chamados de quem instala o EZConfig 4.5 pela primeira vez. Cada linha traz a correção em uma ou duas frases e leva ao detalhe completo na seção de erros, mais abaixo no post.</p>
+<ul class="post_cqb_checklist">
+<li><i class="fas fa-screwdriver-wrench" style="color:#28a745" aria-hidden="true"></i> <span><strong>Tela de erro ao abrir:</strong> feche todos os processos do Chrome e abra pelo atalho criado no instalador. <a href="#erros-solucoes">ver passo completo</a></span></li>
+<li><i class="fas fa-screwdriver-wrench" style="color:#28a745" aria-hidden="true"></i> <span><strong>Configuração corrompida:</strong> desinstale, reinicie o PC e instale de novo como administrador. <a href="#erros-solucoes">ver passo completo</a></span></li>
+<li><i class="fas fa-screwdriver-wrench" style="color:#28a745" aria-hidden="true"></i> <span><strong>Alerta do SmartScreen:</strong> confirme a origem do arquivo antes de escolher "Executar assim mesmo". <a href="#erros-solucoes">ver passo completo</a></span></li>
+<li><i class="fas fa-screwdriver-wrench" style="color:#28a745" aria-hidden="true"></i> <span><strong>Barra "Allow Blocked Content":</strong> só aparece no Internet Explorer; clique para liberar. <a href="#erros-solucoes">ver passo completo</a></span></li>
+<li><i class="fas fa-screwdriver-wrench" style="color:#28a745" aria-hidden="true"></i> <span><strong>Scanner ausente em Connected Device:</strong> troque o cabo, teste outra porta USB e confira o modo de interface. <a href="#erros-solucoes">ver passo completo</a></span></li>
+</ul>
+</section>
+
+<h2>O que é o EZConfig for Scanning e para que serve no 8675i?</h2>
+<p class="post_cqb_answer">O EZConfig for Scanning é uma ferramenta gratuita da Honeywell que configura leitores de código de barras pelo computador. Com ele você altera parâmetros, define prefixos e sufixos, atualiza firmware, salva a configuração em arquivo e gera um código de barras capaz de repetir os ajustes em outros leitores da mesma família.</p>
+<p>Antes dele, configurar um leitor significava abrir o manual e bipar dezenas de códigos de programação, um por parâmetro. O EZConfig troca esse trabalho por uma tela: você conecta o leitor, escolhe a opção desejada e grava. Para o 8675i, um leitor vestível com Bluetooth usado com frequência em operações de voz e logística, a ferramenta atende três necessidades concretas. A primeira é definir os caracteres de terminação, como retorno de carro e quebra de linha, que o sistema receptor espera ao fim de cada leitura. A segunda é atualizar o firmware, etapa exigida em certos recursos de pareamento. A terceira é produzir uma configuração-padrão para toda a frota.</p>
+<p>Um exemplo numérico ajuda a ver o ganho. Imagine 30 leitores novos e 12 parâmetros iguais em todos. Fazendo pelo manual, são 360 códigos para bipar, sem margem para erro de leitura. Com o EZConfig, você ajusta um único leitor, gera um código de clonagem e bipa uma vez em cada um dos outros 29, o que dá 29 leituras no total. A diferença aparece sobretudo quando o parâmetro certo está escondido em uma página distante do manual.</p>
+<p>Existem limites. O EZConfig só enxerga modelos compatíveis (veja a tabela adiante), exige cabo ou emulação serial para conversar com o leitor, e a versão atual depende de um navegador configurado de modo específico. Para o catálogo de comandos que o <a href="https://www.canalqb.com.br/search?q=honeywell+8675i" target="_blank" rel="noopener noreferrer">8675i</a> aceita por código de barras, o @CanalQb mantém material próprio, e o EZConfig é o caminho complementar quando você prefere clicar em vez de bipar. Erro comum nesse estágio: tentar configurar o leitor sem restaurar os padrões antes, o que mistura ajustes antigos com os novos e gera comportamentos difíceis de explicar.</p>
 
 <h2>Quais scanners Honeywell são compatíveis com o EZConfig?</h2>
-<p class="post_answer">A lista oficial cobre as gerações 6 e 7 da Honeywell: os industriais 8620i, 8660i, 8670, 8675i, 8680iB e 8690i, a família Xenon (1900 até 1962), Voyager (1200g até 1472g), Granit (1280i até 1991i e o Ultra 210xi), VuQuest 33x0, além de Genesis, Orbit, Solaris e Stratos. A conexão suportada é USB ou RS232.</p>
-<p>A tabela abaixo organiza as famílias citadas no artigo oficial 000055083 da Honeywell — se o seu modelo está nela, o EZConfig 4.x conversa com ele:</p>
-<div class="post_table_wrap">
+<p class="post_cqb_answer">A lista de compatibilidade cobre as gerações recentes da Honeywell: série 8xxx industrial (incluindo o 8675i), Xenon, Voyager, Granit, VuQuest e leitores fixos como Genesis e Orbit. A conexão é feita por USB ou por porta serial, e os modelos legados da era HHP têm uma versão antiga própria, a 3.5.13.</p>
+<p>A tabela abaixo reproduz a organização por famílias usada no artigo oficial da Honeywell citado pelo autor do post anterior. Como a página oficial não carregou durante a verificação deste texto, trate os modelos como referência e confirme o seu na pasta do software antes de comprar cabos ou planejar a rotina de configuração.</p>
+<div class="post_cqb_table_wrap">
 <table>
-<thead><tr><th>Família</th><th>Modelos compatíveis</th></tr></thead>
+<thead><tr><th>Família</th><th>Exemplos de modelos</th><th>Observação</th></tr></thead>
 <tbody>
-<tr><td><strong>Série 8xxx (industrial)</strong></td><td>8620i, 8660i, 8670, <strong>8675i</strong>, 8680iB, 8690i</td></tr>
-<tr><td><strong>Xenon</strong></td><td>1900, 1902, 1930, 1932g, 1950, 1952g, 1952h, 1952gBF, 1960, 1962</td></tr>
-<tr><td><strong>Voyager</strong></td><td>1200g, 1202g, 1250g, 1350g, 1400g, 1450g, 1470g, 1472g, 1602g</td></tr>
-<tr><td><strong>Granit</strong></td><td>1280i, 1910i, 1911i, 1980i, 1981i, 1990i, 1991i, Ultra 210xi</td></tr>
-<tr><td><strong>VuQuest</strong></td><td>3310g, 3320g, família 33x0</td></tr>
-<tr><td><strong>Leitores fixos</strong></td><td>Genesis 7580g, 7680g; Solaris 7980g; Orbit 7120g, 7990g; Stratos 2700; Hyperion 1300g</td></tr>
-<tr><td><strong>Coleta e manuseio</strong></td><td>HF500, HF52x, HH660, HF680, HH490, HH760</td></tr>
-<tr><td><strong>Legado (use a 3.5.13)</strong></td><td>3800g/3800gHD/3800gPDF/3800r/3800i, 3820/3820i, 4600g/4600r, 4800i, 4820/4820i, 4850DR</td></tr>
+<tr><td><strong>Série 8xxx</strong></td><td>8620i, 8660i, 8670, 8675i, 8680iB, 8690i</td><td>Leitores industriais e vestíveis; 8675i usa firmware próprio nas variantes SR e FR</td></tr>
+<tr><td><strong>Xenon</strong></td><td>1900, 1902, 1950, 1952g, 1960, 1962</td><td>Cheque a pasta Current para cada modelo</td></tr>
+<tr><td><strong>Voyager</strong></td><td>1200g, 1250g, 1400g, 1450g, 1470g, 1472g</td><td>Modelos sem fio podem exigir firmware atualizado</td></tr>
+<tr><td><strong>Granit</strong></td><td>1280i, 1910i, 1980i, 1990i, 1991i</td><td>Uso em ambiente rugged</td></tr>
+<tr><td><strong>VuQuest</strong></td><td>3310g, 3320g, 3330g</td><td>Documentado por integradores de leitura de documentos de identidade</td></tr>
+<tr><td><strong>Legado HHP</strong></td><td>3800g, 4600g, 4800i, 4820</td><td>Use a versão offline 3.5.13</td></tr>
 </tbody>
 </table>
 </div>
-<p>Se o seu equipamento for da geração legada (os antigos HHP, como 3800g e Xenon 1900), o caminho é a versão offline 3.5.13 — explico a diferença na próxima seção.</p>
+<p>Se o seu modelo não consta, existem duas saídas. A primeira é procurar a página do produto no portal da Honeywell e conferir qual versão do EZConfig está listada para ele. A segunda é usar a versão online, o EZConfig Cloud for Scanning, descrito em manuais de leitores da linha Orbit como uma ferramenta para configurar o leitor sem instalar nada. Esse caminho online não substitui a instalação local quando você precisa de firmware, porque a atualização depende de arquivo baixado e de conexão direta com o leitor.</p>
+<p>Erro comum: confundir o EZConfig for Scanning com o EZConfig Editor, usado em coletores móveis como o CT50 para gerar códigos de inscrição em Wi-Fi. São programas parentes, mas com finalidades diferentes. Se a sua tarefa envolve um leitor de bancada ou vestível, o programa correto é o de Scanning.</p>
 
-<h2>Qual versão baixar: EZConfig 4.5.68 ou 3.5.13?</h2>
-<p class="post_answer">Baixe a 4.5.68 se o seu scanner for das gerações 6 ou 7 — é a versão atual, baseada em navegador, datada de julho de 2026, homologada para Microsoft Edge, Google Chrome, Internet Explorer e Firefox. A 3.5.13 é a versão offline, mantida apenas para os equipamentos legados da era HHP.</p>
-<p>A diferença prática importa porque muda o comportamento do software na sua máquina:</p>
-<div class="post_table_wrap">
+<h2>Qual versão usar: 4.5.x no navegador, 3.5.13 ou o Cloud?</h2>
+<p class="post_cqb_answer">Use a série 4.5.x para leitores das gerações atuais, a 3.5.13 apenas para equipamentos legados e o EZConfig Cloud como atalho ocasional. O post anterior citava a versão 4.5.68; confirme o número exato na pasta Current do portal, porque integradores e sites de download mostram versões diferentes e muitas vezes defasadas.</p>
+<p>A diferença entre as versões vai além do número. A série 4.x é uma aplicação em HTML que roda no navegador, e por isso herda as regras de segurança dele. Esse detalhe explica quase todos os problemas de instalação. A documentação de um integrador de leitores de identidade descreve o menu Iniciar do Windows com a pasta Honeywell e a entrada "EZConfig – Scanning V4", e orienta escolher a opção "EZConfig – Scanning v4_IE" para abrir a ferramenta no Internet Explorer ou no Chrome. A versão 3.5.13, por sua vez, é um programa tradicional que não depende de navegador, o que a torna mais previsível em computadores antigos.</p>
+<div class="post_cqb_table_wrap">
 <table>
-<thead><tr><th>Versão</th><th>Tipo</th><th>Para quem</th><th>Onde fica no portal</th></tr></thead>
+<thead><tr><th>Opção</th><th>Como roda</th><th>Quando escolher</th></tr></thead>
 <tbody>
-<tr><td><strong>4.5.68</strong></td><td>Aplicação HTML que roda no navegador</td><td>Gerações 6 e 7 (8675i, Xenon 1950+, Voyager 1470g+...)</td><td>Caminho "Current" (atual)</td></tr>
-<tr><td><strong>3.5.13</strong></td><td>Programa Windows offline (não usa navegador)</td><td>Legados HHP e parte da geração 6 — nem todos os modelos</td><td>Caminho "Archive" (arquivo morto)</td></tr>
+<tr><td><strong>4.5.x</strong></td><td>Aplicação HTML aberta pelo atalho do instalador</td><td>Leitor recente, necessidade de firmware e código de clonagem</td></tr>
+<tr><td><strong>3.5.13</strong></td><td>Programa Windows offline</td><td>Leitor legado da era HHP</td></tr>
+<tr><td><strong>Cloud</strong></td><td>Ferramenta online</td><td>Ajuste pontual, sem instalar</td></tr>
 </tbody>
 </table>
 </div>
-<p>Como a 4.x roda no navegador, ela herda as regras de segurança do Chrome — e é exatamente aí que nasce o erro de carregamento que trava muita gente. Guarde essa informação: <strong>versão 4.x no Chrome exige o atalho especial</strong>. Sem ele, o software abre quebrado. Já a 3.5.13 abre como qualquer programa Windows, sem depender de navegador.</p>
+<p>Exemplo de decisão: você tem um 8675i e precisa atualizar o firmware para usar pareamento por toque com um coletor de voz. A Honeywell indica o EZConfig instalado, a opção Connected Device e o botão Update Firmware, portanto a opção certa é a série 4.5.x local. Se, ao contrário, você só quer mudar um sufixo em um leitor emprestado, o Cloud pode bastar. Erro comum: instalar a 3.5.13 por achar que "versão antiga é mais estável" e descobrir depois que o seu modelo nem aparece na lista dela.</p>
 
 <h2>Onde baixar o EZConfig for Scanning com segurança?</h2>
-<p class="post_answer">O download oficial vive no portal de software da Honeywell (hsmftp.honeywell.com), no caminho Software, Barcode Scanners, Software, Tools and Utilities, EZConfig for Scanning, Current. O link encurtado https://canalqb.com.br/?c=ezconfig4_5_68 aponta para o mesmo arquivo oficial da versão 4.5.68 — use o que preferir.</p>
-<p class="post_center">
-<a class="post_download_btn" href="https://canalqb.com.br/?c=ezconfig4_5_68" target="_blank" rel="noopener noreferrer" title="Baixar EZConfig for Scanning 4.5.68 — link encurtado CanalQb para o arquivo oficial"><i class="fas fa-download" aria-hidden="true"></i> Baixar EZConfig for Scanning 4.5.68</a>
-</p>
-<p>Se preferir navegar manualmente até o arquivo no portal oficial da Honeywell, o caminho é este:</p>
-<ul class="post_checklist">
-<li><i class="fas fa-square-check" style="color:#28a745" aria-hidden="true"></i> Acesse o portal <a href="https://hsmftp.honeywell.com/" target="_blank" rel="noopener noreferrer">hsmftp.honeywell.com</a> — é o repositório oficial de drivers e utilitários da Honeywell Safety and Productivity Solutions.</li>
-<li><i class="fas fa-square-check" style="color:#28a745" aria-hidden="true"></i> Siga o caminho Software, depois Barcode Scanners, Software, Tools and Utilities, EZConfig for Scanning.</li>
-<li><i class="fas fa-square-check" style="color:#28a745" aria-hidden="true"></i> A pasta "Current" tem a 4.5.68 (navegador, gerações 6 e 7); a pasta "Archive" tem a 3.5.13 (offline, legados).</li>
-<li><i class="fas fa-square-check" style="color:#28a745" aria-hidden="true"></i> Baixe, instale como administrador e use o atalho que o instalador cria na área de trabalho.</li>
-</ul>
-<p>Não existe licença paga nem taxa: o EZConfig é um utilitário gratuito de suporte à frota de leitores. Se algum site pedir pagamento pelo download, não é a Honeywell.</p>
+<p class="post_cqb_answer">O download fica no portal de suporte técnico da Honeywell, hsmftp.honeywell.com, em Software, Barcode Scanners, Tools and Utilities, EZConfig for Scanning, pasta Current. A página do 8675i na documentação oficial informa que é preciso ter uma conta e, se for o primeiro acesso, instalar o Honeywell Download Manager.</p>
+<p>Esse ponto corrige uma informação do post anterior, que dizia não haver necessidade de conta. A documentação oficial do 8675i afirma o contrário: você deve criar uma conta para baixar software e instalar o Download Manager antes de baixar o EZConfig. Ter essa exigência em mente evita a frustração de abrir o portal e se deparar com um pedido de login sem entender o motivo.</p>
+<ol class="post_cqb_steps">
+<li><strong>Abra o portal oficial.</strong> Acesse hsmftp.honeywell.com pelo endereço digitado, não por anúncio de busca. Resultado esperado: tela de login ou de cadastro da Honeywell.</li>
+<li><strong>Crie ou use a sua conta.</strong> O cadastro é necessário para baixar. Se você já tem conta de outro produto da Honeywell, tente usá-la antes de abrir uma nova.</li>
+<li><strong>Instale o Download Manager.</strong> Sem ele o portal não entrega o arquivo. Resultado esperado: um pequeno aplicativo de download aparece na barra de tarefas.</li>
+<li><strong>Siga o caminho do software.</strong> Entre em Software, Barcode Scanners, Tools and Utilities e abra EZConfig for Scanning, pasta Current. Baixe o arquivo compactado da série 4.5.x.</li>
+<li><strong>Guarde o arquivo de origem.</strong> Mantenha o ZIP baixado fora da pasta Downloads comum e anote a data. Isso ajuda a refazer a instalação sem baixar de novo.</li>
+</ol>
+<p>O @CanalQb mantém o link curto <a href="https://canalqb.com.br/?c=ezconfig4_5_68" target="_blank" rel="noopener noreferrer">canalqb.com.br/?c=ezconfig4_5_68</a> como atalho para esse arquivo, mas ele não elimina a regra do portal; prefira sempre o caminho oficial quando houver dúvida. Erro comum: baixar o instalador de sites genéricos de programas. Um deles lista a versão 4.5.27 com data de 2025, ou seja, está defasado em relação ao que o portal oferece hoje.</p>
 
-<h2>Por que o antivírus acusa vírus no instalador do EZConfig?</h2>
-<p class="post_answer">É um falso positivo. O EZConfig não é assinado com certificado digital da Microsoft, então o Windows SmartScreen e antivírus heurísticos marcam o instalador como "aplicativo não reconhecido". O arquivo é o mesmo distribuído pelo portal oficial da Honeywell — o alerta aponta a ausência de certificação, não a presença de malware.</p>
-<p>Entenda o raciocínio do antivírus: ele não lê só o código, ele pontua a "reputação" do arquivo. Software de grande fabricante mas sem certificado de assinatura digital, baixado por pouca gente no mundo, com instalador que descompacta HTML e executa scripts — para um antivírus heurístico, esse perfil se parece com o de um adware, mesmo sendo legítimo. A Honeywell inclusive mantém um artigo oficial de suporte sobre exatamente esse problema, o "EZConfig for Scanning Downloaded from Honeywell Website Failing Virus Scan" — ou seja: reclamação de vírus no arquivo oficial é ocorrência documentada, não novidade.</p>
-<p class="post_alerta">
-<i class="fas fa-shield-halved" aria-hidden="true"></i> <strong>Como proceder com segurança:</strong> baixe apenas pelo portal oficial da Honeywell ou pelo encurtado https://canalqb.com.br/?c=ezconfig4_5_68 (que aponta para o arquivo do portal). No alerta do SmartScreen, clique em "Mais informações" e "Executar assim mesmo". Se quiser paranoia saudável (aprovamos), envie o arquivo para o VirusTotal antes de executar — você verá no máximo detecções genéricas de "PUA/heurística", nunca uma praga identificada com nome próprio. O que você NUNCA deve fazer é baixar EZConfig de sites de "download grátis" genéricos.
-</p>
+<h2>O alerta de vírus no instalador é falso positivo?</h2>
+<p class="post_cqb_answer">Na maioria dos casos relatados é um aviso de reputação, não de malware identificado, mas você não deve presumir isso. Verifique a origem do arquivo, confira o resultado no VirusTotal e só então escolha executar. A decisão final cabe a você, com evidência na mão.</p>
+<p>Antivírus e o SmartScreen do Windows avaliam, além do código, a reputação do arquivo: quantas pessoas o baixaram, se há assinatura digital reconhecida e se o instalador descompacta e executa scripts. Um utilitário de nicho, baixado por poucos, com instalador que prepara arquivos HTML, costuma cair em regras genéricas de "aplicativo não reconhecido". A hipótese mais provável para o alerta no EZConfig é essa, mas ela continua sendo hipótese: a ausência de assinatura reconhecida explica o aviso, e não prova que o arquivo é inofensivo.</p>
+<p class="post_cqb_note post_cqb_note_warn"><i class="fas fa-shield-halved" aria-hidden="true"></i> <strong>Como proceder:</strong> baixe apenas do portal oficial; envie o arquivo ao VirusTotal antes de abrir; desconfie se mais de um mecanismo apontar uma família de malware com nome próprio, e não só rótulos genéricos como "PUA" ou "heurística"; só então use "Mais informações" e "Executar assim mesmo" no SmartScreen.</p>
+<p>Passo a passo prático. Primeiro, clique com o botão direito no arquivo baixado, abra Propriedades e, se aparecer a caixa "Desbloquear", leia o aviso antes de marcá-la: ela remove a marca de origem da internet e deve ser usada apenas depois da checagem. Segundo, calcule o hash do arquivo no PowerShell com <strong>Get-FileHash</strong> e guarde o valor; se você precisar baixar de novo, compare e veja se o resultado é o mesmo. Terceiro, execute em uma máquina de teste quando o computador for crítico para a operação.</p>
+<div class="post_cqb_codeblock" data-copy="Get-FileHash -Algorithm SHA256 &quot;$env:USERPROFILE\Downloads\EZConfig-Scanning.zip&quot;">Get-FileHash -Algorithm SHA256 "$env:USERPROFILE\Downloads\EZConfig-Scanning.zip"</div>
+<p>Resultado esperado: o PowerShell imprime uma linha com o algoritmo, o hash e o caminho. Ajuste o nome do arquivo para o que você realmente baixou. Erro comum: ignorar o alerta e também ignorar a checagem; os dois extremos, desligar o antivírus ou jogar o arquivo fora sem olhar, são piores do que verificar.</p>
 
 <h2>Por que o EZConfig não carrega no Chrome?</h2>
-<p class="post_answer">Porque a versão 4.x é uma aplicação HTML que roda localmente e precisa ler os próprios arquivos de configuração pelo protocolo file. O Chrome bloqueia esse acesso por padrão — daí o EZConfig mostrar os erros abaixo em vez de abrir. A correção é abrir o navegador com a flag --allow-file-access-from-files, exatamente como o instalador faz quando cria o atalho da área de trabalho.</p>
-<p>Estas são as mensagens reais que aparecem quando isso acontece:</p>
+<p class="post_cqb_answer">Porque a série 4.5 é uma aplicação local que precisa ler seus próprios arquivos de configuração pelo protocolo file, e o Chrome bloqueia esse tipo de acesso por padrão. A correção prevista pela própria ferramenta é abrir o navegador com o parâmetro --allow-file-access-from-files, exatamente como o atalho do instalador faz.</p>
+<p>O bloqueio é uma proteção legítima. Navegadores baseados em Chromium tratam cada arquivo local como uma origem única, o que impede que uma página aberta de disco leia outros arquivos do computador por requisições internas. Um especialista em segurança de navegadores documenta que, com o argumento de linha de comando que libera esse acesso, as requisições XHR passam a funcionar, o que é justamente o que o EZConfig precisa para carregar os próprios dados. Sem o argumento, a ferramenta mostra mensagens como estas:</p>
 <div class="post_cqb_terminal">
-<span class="comment">Erro 1 — o EZConfig não consegue carregar a configuração:</span><br>
+<span class="comment">Mensagem 1:</span><br>
 Unable to load the configuration file, Application may not work as desired<br><br>
-<span class="comment">Erro 2 — o Chrome não liberou o acesso aos arquivos locais:</span><br>
+<span class="comment">Mensagem 2:</span><br>
 Please close running instances of Chrome and re-launch Chrome with '--allow-file-access-from-files' parameter, or re-install EZConfig to have the installer create a shortcut on your desktop<br><br>
-<span class="comment">Erro 3 — a configuração corrompeu após tentativas de abrir direto:</span><br>
+<span class="comment">Mensagem 3:</span><br>
 EZCS configuration has been corrupted, request you to uninstall and install it again
 </div>
-<p>A mensagem do Erro 2 é literal: o próprio EZConfig está pedindo para fechar TODAS as instâncias do Chrome e reabrir com o parâmetro <strong>--allow-file-access-from-files</strong>, ou reinstalar o EZConfig para o instalador criar o atalho correto na área de trabalho. O Erro 3 é o desdobramento: depois de abrir o HTML direto pelo Chrome comum várias vezes, os arquivos de configuração locais corrompem e nem o atalho certo resolve — entra a instalação limpa.</p>
-<p class="post_alerta">
-<i class="fas fa-triangle-exclamation" aria-hidden="true"></i> <strong>Por que não criar a flag na mão no seu Chrome principal?</strong> Porque --allow-file-access-from-files desliga uma proteção de segurança do navegador para TODOS os sites locais que você abrir nessa sessão, não só para o EZConfig. A recomendação da Honeywell (e nossa) é deixar que o <strong>próprio instalador</strong> crie o atalho — ele nasce com a flag e aponta só para o EZConfig. A criação manual que ensino mais abaixo é plano B, para quem já tem a instalação e não quer reinstalar.
-</p>
+<p>A mensagem 2 resume a causa e a solução oficial: fechar todas as instâncias do Chrome e abrir de novo com o parâmetro, ou reinstalar para o instalador criar o atalho. A mensagem 3 aparece em geral depois de várias tentativas de abrir o arquivo HTML direto pelo Chrome comum, quando a configuração local já está comprometida; nesse caso só a instalação limpa resolve.</p>
+<p>Há um detalhe técnico pouco comentado e que explica por que "fechar a janela" não basta. O Chrome costuma manter um único processo principal por perfil. Se ele já está rodando em segundo plano, um segundo comando com o parâmetro apenas pede ao processo existente que abra uma nova janela, e o parâmetro pode ser ignorado. Por isso os passos a seguir mandam finalizar todos os processos antes de abrir pelo atalho. Erro comum: abrir o atalho certo com o Chrome comum ainda aberto e concluir que "a flag não funciona".</p>
 
-<h2>Como carregar o EZConfig corretamente no navegador?</h2>
-<p class="post_answer">A forma correta é instalar o EZConfig e abrir pelo atalho que o próprio instalador cria na área de trabalho — ele já inicia o navegador com a flag necessária. Se a configuração já corrompeu, faça a instalação limpa: feche todo o Chrome, desinstale o EZConfig, reinicie o PC, baixe de novo e instale como administrador.</p>
-<p>Seguimos aqui o Protocolo de Profundidade: cada passo com o clique exato, o porquê e o resultado esperado.</p>
-<h3>Passo 1: Feche o Chrome por completo</h3>
-<p>Fechar a janela não basta — o Chrome continua rodando em segundo plano. Pressione <strong>Ctrl + Shift + Esc</strong> para abrir o Gerenciador de Tarefas, procure por processos "Google Chrome" ou <strong>chrome.exe</strong> na aba Processos e clique em "Finalizar tarefa" em cada um. Só com o Chrome 100% morto o instalador consegue recriar o atalho e o navegador reabre com a flag valendo.</p>
-<p><i class="fas fa-triangle-exclamation" style="color:#ffc107" aria-hidden="true"></i> Erro comum: pular este passo. Aí o instalador avisa que "há instâncias do Chrome em execução", a instalação segue pela metade e o atalho novo nem nasce.</p>
-<h3>Passo 2: Desinstale o EZConfig pelo Windows</h3>
-<p>Abra Configurações (tecla Windows + I), Apps, Aplicativos instalados, localize "EZConfig for Scanning" e desinstale. Isso remove os arquivos de configuração corrompidos (o tal "EZCS configuration has been corrupted") — sem isso, reinstalar por cima mantém a corrupção.</p>
-<p><i class="fas fa-triangle-exclamation" style="color:#ffc107" aria-hidden="true"></i> Erro comum: reinstalar sem desinstalar. O instalador não substitui a configuração corrompida, então os erros voltam exatamente iguais — e você perde tempo achando que a versão nova veio quebrada.</p>
-<h3>Passo 3: Reinicie o computador</h3>
-<p>Reinicie (não é "desligar e ligar rápido", use Reiniciar). Isso libera arquivos que o Windows mantinha travados do processo antigo e limpa sessões do Chrome que ficam presas na inicialização.</p>
-<h3>Passo 4: Baixe o instalador de novo</h3>
-<p>Baixe a 4.5.68 pelo <a href="https://canalqb.com.br/?c=ezconfig4_5_68" target="_blank" rel="noopener noreferrer">encurtador https://canalqb.com.br/?c=ezconfig4_5_68</a> ou direto pelo <a href="https://hsmftp.honeywell.com/" target="_blank" rel="noopener noreferrer">portal oficial</a> no caminho Current. Baixe de novo do zero — não reaproveite o ZIP antigo de pasta de Downloads, porque a corrupção pode estar nele.</p>
-<h3>Passo 5: Instale como administrador</h3>
-<p>Clique com o botão direito no instalador e escolha <strong>"Executar como administrador"</strong>. Instalar como administrador garante que o instalador consiga gravar na área de trabalho, registrar os arquivos locais e criar o atalho com a flag do Chrome — a instalação comum, em conta sem privilégio, às vezes silencia justamente essa etapa. Resultado esperado: ao final, um ícone novo do EZConfig aparece na sua área de trabalho.</p>
-<h3>Passo 6: Abra SEMPRE pelo atalho da área de trabalho</h3>
-<p>Dê um clique duplo no atalho criado pelo instalador — não no HTML que está na pasta do EZConfig, não no Chrome do dia a dia. O atalho embute a flag --allow-file-access-from-files e abre o navegador já com a permissão certa. Se a tela do EZConfig carregar com os menus de configuração e o scanner aparecendo na lista de dispositivos, funcionou.</p>
-<h3>Passo 7: Conecte o scanner e valide</h3>
-<p>Com o EZConfig aberto, conecte o 8675i (ou seu modelo) por USB e confira se ele aparece na área de dispositivo conectado. Se aparecer, o software está enxergando o leitor. Se não aparecer, pule direto para a seção sobre detecção de scanner mais abaixo — o problema lá é outro parâmetro (REMIFC), não o Chrome.</p>
-<p class="post_alerta_ok"><i class="fas fa-square-check" style="color:#28a745" aria-hidden="true"></i> Checklist da instalação correta: Chrome totalmente fechado antes de instalar, desinstalação prévia se já houve erro, execução como administrador e abertura sempre pelo atalho do instalador. Cumprindo os quatro, os três erros da tela preta acima desaparecem.</p>
+<h2>Como instalar e abrir o EZConfig sem repetir o erro?</h2>
+<p class="post_cqb_answer">Feche todo o Chrome, desinstale qualquer versão anterior com problema, reinicie o computador, baixe o instalador de novo, execute como administrador e abra sempre pelo atalho criado. Quem pular a desinstalação, quando a configuração já foi corrompida, repete o mesmo erro em seguida.</p>
+<ol class="post_cqb_steps">
+<li><strong>Finalize todos os processos do Chrome.</strong> Pressione Ctrl + Shift + Esc, procure chrome.exe na aba Processos e finalize cada um. Isso garante que o navegador nasça com o parâmetro quando você abrir o atalho. Resultado esperado: nenhum processo do Chrome na lista. Erro comum: apenas fechar a janela e deixar o processo em segundo plano.</li>
+<li><strong>Desinstale o EZConfig pelo Windows.</strong> Abra Configurações com Windows + I, entre em Aplicativos e remova EZConfig for Scanning. A desinstalação elimina os arquivos locais corrompidos. Erro comum: instalar por cima, o que mantém o problema.</li>
+<li><strong>Reinicie o computador.</strong> Use Reiniciar, não suspender. O Windows libera arquivos que ficaram travados pelo processo antigo e limpa sessões presas do navegador.</li>
+<li><strong>Baixe o instalador pelo portal oficial.</strong> Use o caminho Current descrito antes e descarte o ZIP antigo, porque a corrupção pode estar nele. Resultado esperado: um arquivo novo, com data de hoje.</li>
+<li><strong>Extraia e execute como administrador.</strong> Clique com o botão direito no arquivo compactado, escolha Extrair Tudo e, na pasta nova, clique com o botão direito no instalador e escolha Executar como administrador. Os manuais da Honeywell mostram o mesmo fluxo de extração e execução do Setup.exe. Erro comum: executar dentro do ZIP, sem extrair.</li>
+<li><strong>Abra pelo atalho do instalador.</strong> Use o ícone na área de trabalho ou, no menu Iniciar, a pasta Honeywell e a entrada EZConfig – Scanning V4, escolhendo a variante indicada para Chrome. Resultado esperado: a tela principal do EZConfig com os menus carregados.</li>
+<li><strong>Conecte o leitor e valide.</strong> Ligue o 8675i por USB e abra Connected Device. Se o modelo aparecer, a instalação está correta.</li>
+</ol>
+<p class="post_cqb_note post_cqb_note_ok"><i class="fas fa-square-check" style="color:#28a745" aria-hidden="true"></i> Quatro pontos resumem o sucesso: Chrome totalmente encerrado, desinstalação prévia quando já houve erro, instalador como administrador e abertura somente pelo atalho. Se mesmo assim o erro persistir, avance para a seção de perfil separado, mais abaixo. Também vale conferir se um antivírus não está bloqueando a gravação dos arquivos do EZConfig na pasta de instalação.</p>
 
-<h2>Como criar um atalho manual do Chrome para o EZConfig?</h2>
-<p class="post_answer">Crie um atalho cujo destino aponte para o chrome.exe seguido de --allow-file-access-from-files e abra o EZConfig sempre por ele. Funciona como o atalho do instalador, mas exige dois cuidados: o caminho entre aspas quando tiver espaços e o entendimento de que a flag vale para toda a sessão do navegador aberta por ele.</p>
-<p>Este é o plano B para quem já tem o EZConfig instalado e funcionando em outra máquina, ou quem perdeu o atalho. Cada passo com o clique exato:</p>
-<h3>Passo 1: Localize o chrome.exe na sua máquina</h3>
-<p>No Windows de 64 bits, o Chrome costuma estar em <strong>C:\Program Files\Google\Chrome\Application\chrome.exe</strong>. Em instalações antigas de 32 bits, fica em C:\Program Files (x86)\Google\Chrome\Application\chrome.exe. Confirme no Explorador de Arquivos antes de prosseguir — se o caminho estiver errado, o atalho simplesmente não abre nada.</p>
-<div class="post_cqb_codeblock" data-copy="C:\Program Files\Google\Chrome\Application\chrome.exe">C:\Program Files\Google\Chrome\Application\chrome.exe<br><span style="color:#888">:: ou, em instalação 32 bits:</span><br>C:\Program Files (x86)\Google\Chrome\Application\chrome.exe</div>
-<h3>Passo 2: Crie o atalho na área de trabalho</h3>
-<p>Clique com o botão direito numa área vazia da área de trabalho, vá em Novo e depois Atalho. O Windows pergunta o local do item: cole o caminho completo do chrome.exe (com aspas, porque "Program Files" tem espaço). Nomeie como "EZConfig — Chrome" para não confundir com o atalho do Chrome comum.</p>
-<h3>Passo 3: Edite o destino e acrescente a flag</h3>
-<p>Botão direito no atalho recém-criado, Propriedades, campo "Destino". Ele está assim:</p>
-<div class="post_cqb_codeblock">"C:\Program Files\Google\Chrome\Application\chrome.exe"</div>
-<p>Deixe exatamente assim — o chrome.exe entre aspas e a flag DEPOIS, fora das aspas:</p>
-<div class="post_cqb_codeblock" data-copy='"C:\Program Files\Google\Chrome\Application\chrome.exe" --allow-file-access-from-files'>"C:\Program Files\Google\Chrome\Application\chrome.exe" --allow-file-access-from-files</div>
-<p>Clique em OK para salvar. Se o Windows recusar com "o nome informado não é válido", sobrou um caractere fora do lugar — apague tudo e cole de novo a linha inteira do bloco acima.</p>
-<p><i class="fas fa-triangle-exclamation" style="color:#ffc107" aria-hidden="true"></i> Erro comum: colar a flag para DENTRO das aspas. Aí o Windows procura por um arquivo chamado "chrome.exe --allow-file-access-from-files", que não existe, e o atalho falha com "destino inválido". As aspas fecham no .exe; a flag vem depois, separada por espaço.</p>
-<h3>Passo 4: Abra o EZConfig por este atalho</h3>
-<p>Dê clique duplo no atalho "EZConfig — Chrome". Ele abre uma janela do Chrome com a proteção de arquivos locais liberada. Nesta janela, abra a página do EZConfig (o HTML da pasta onde ele está instalado) — o software carrega com os menus completos, sem o erro "Unable to load the configuration file".</p>
-<h3>Passo 5: Use este atalho só para o EZConfig</h3>
-<p>A flag vale para a sessão inteira dessa janela — não use esse atalho para navegar em sites da internet. A biblioteca do Chrome aberta por ele considera que qualquer página local pode ler arquivos locais, o que não é o padrão seguro para navegação comum. O atalho do instalador da Honeywell tem o mesmo efeito, por isso a recomendação oficial é preferir reinstalar e usar o atalho que ele cria — o resultado é o mesmo, mas quem cuida da configuração é o próprio EZConfig, reduzindo a chance de erro manual.</p>
+<h2>Como criar um atalho manual do Chrome sem expor seu navegador principal?</h2>
+<p class="post_cqb_answer">Crie um atalho que chame o chrome.exe com o parâmetro --allow-file-access-from-files e uma pasta de perfil exclusiva, usando --user-data-dir. O perfil separado mantém a permissão fora do seu navegador do dia a dia, e esse é o principal ganho em relação ao atalho comum.</p>
+<p>Este é o plano B para quem perdeu o atalho ou não pode reinstalar. A permissão liberada pelo parâmetro vale para a sessão inteira daquela janela do Chrome, não só para o EZConfig. Por isso a recomendação de segurança é isolar: um perfil dedicado, sem login, sem extensões e sem uso para navegar em sites. A ideia de perfil dedicado é prática corrente em testes com Chromium; o efeito exato com o EZConfig está marcado como <strong>{teste do autor pendente}</strong>, então confirme em uma máquina de teste antes de adotar.</p>
+<h3>Localize o chrome.exe e monte o destino do atalho</h3>
+<p>No Windows de 64 bits, o caminho mais comum é C:\Program Files\Google\Chrome\Application\chrome.exe; em instalações por usuário, pode estar em AppData. Confirme no Explorador de Arquivos, porque um caminho errado cria um atalho que simplesmente não abre nada. Depois clique com o botão direito na área de trabalho, escolha Novo, Atalho, e cole a linha abaixo. O caminho do executável vai entre aspas por causa do espaço em "Program Files"; os parâmetros vêm depois, fora das aspas, separados por espaço.</p>
+<div class="post_cqb_codeblock" data-copy="&quot;C:\Program Files\Google\Chrome\Application\chrome.exe&quot; --allow-file-access-from-files --user-data-dir=&quot;%LOCALAPPDATA%\EZConfigChrome&quot;">"C:\Program Files\Google\Chrome\Application\chrome.exe" --allow-file-access-from-files --user-data-dir="%LOCALAPPDATA%\EZConfigChrome"</div>
+<p>Dê o nome "EZConfig - Chrome isolado" ao atalho para distinguir do Chrome normal. Na primeira abertura o Chrome cria a pasta do perfil e exibe a tela de boas-vindas; ignore o login. Em seguida, abra a página do EZConfig a partir da pasta de instalação. Como alternativa, o Microsoft Edge aceita o mesmo parâmetro, segundo a documentação do especialista citada nas referências, o que serve de reserva quando o Chrome não está instalado.</p>
+<p>Erros comuns: colocar o parâmetro dentro das aspas do executável, o que faz o Windows procurar um arquivo inexistente; esquecer o espaço antes do parâmetro; e reaproveitar esse atalho para navegar na internet. Regra de ouro: este atalho abre somente o EZConfig. Terminada a configuração, feche a janela e volte ao navegador normal.</p>
 
-<h2>E se o scanner não for detectado pelo EZConfig?</h2>
-<p class="post_answer">Se o scanner está no modo padrão de USB keyboard emulation (TRMUSB124, PAP124) com o REMIFC desativado, a descoberta do dispositivo pode falhar. A Honeywell recomenda habilitar REMIFC1 para melhorar a detecção. Já para comunicação por porta serial virtual (TRMUSB130), é preciso instalar o HSM USB Serial Driver.</p>
-<p>Dois ajustes resolvem 90% dos casos de "apareceu tudo, menos o scanner":</p>
-<ul class="post_checklist">
-<li><i class="fas fa-circle-info" style="color:#2196f3" aria-hidden="true"></i> <strong>REMIFC em 1:</strong> o REMIFC (Remote MasterMind) desligado (valor 0, padrão de fábrica) atrapalha o EZConfig 4.x a enxergar o leitor em emulação de teclado. Habilite REMIFC1 pela interface do EZConfig em Device Settings, ou pelos códigos de programação do guia do usuário do seu modelo. No 8675i, o comando de menu segue o mesmo formato de comandos SYN que você encontra no <a href="https://www.canalqb.com.br/search?q=honeywell" target="_blank" rel="noopener noreferrer">catálogo de comandos do 8675i</a> que publicamos aqui no app.</li>
-<li><i class="fas fa-circle-info" style="color:#2196f3" aria-hidden="true"></i> <strong>Driver serial quando usar TRMUSB130:</strong> se você trocou a interface do leitor para USB Serial Emulation (TRMUSB130), o EZConfig só conversa por uma porta COM virtual — e essa porta exige o HSM USB Serial Driver (artigo 000022739 da Honeywell). O Windows 10 já traz um driver serial genérico, mas ele não suporta tudo: funcionalidades como captura de imagem do leitor e comandos como REVINF precisam do driver oficial da Honeywell.</li>
+<h2>Como atualizar o firmware do 8675i pelo EZConfig?</h2>
+<p class="post_cqb_answer">Baixe o firmware correto no portal (pasta do 8675i, variante SR ou FR), conecte o leitor ao computador com o EZConfig, abra Connected Device, selecione o 8675i e clique em Update Firmware. Em seguida aponte o arquivo baixado e confirme com Update Device.</p>
+<p>A documentação oficial do 8675i exige essa atualização para o pareamento por toque (TouchConnect) com coletores de voz A700x. O arquivo fica em Software, Barcode Scanners, Wireless Barcode Scanner, 8675i SR_FR Rugged Compact Wearable Scanner, Current Firmware, e você deve abrir a pasta SR ou FR conforme o seu equipamento. A distinção importa porque o firmware foi feito para uma variante específica. Se você não sabe qual é a sua, leia a etiqueta do próprio leitor antes de baixar.</p>
+<ol class="post_cqb_steps">
+<li><strong>Baixe o firmware da variante certa.</strong> Confira SR ou FR na etiqueta. Resultado esperado: um arquivo de firmware salvo em uma pasta fácil de achar.</li>
+<li><strong>Conecte o leitor com o EZConfig aberto.</strong> Use cabo em boa condição e não toque no equipamento durante a gravação.</li>
+<li><strong>Abra Connected Device e selecione o 8675i.</strong> Se ele não aparecer, resolva isso antes de seguir, conforme a seção de detecção.</li>
+<li><strong>Clique em Update Firmware, localize o arquivo e use Update Device.</strong> Aguarde o fim sem fechar o programa.</li>
+<li><strong>Bipe o código de atualização do leitor NFC.</strong> A página oficial pede esse passo ao final para atualizar e reiniciar o módulo NFC, e o código está no próprio documento da Honeywell.</li>
+</ol>
+<p>Cuidados: carregue a bateria antes, evite hubs USB instáveis e não interrompa o processo. Um firmware gravado pela metade pode deixar o leitor sem resposta, situação que pode exigir assistência técnica. Erro comum: usar o arquivo da variante errada e achar que o EZConfig "travou". Registre a versão antes e depois da atualização para comparar o comportamento.</p>
+
+<h2>Como salvar a configuração e gerar o código de clonagem?</h2>
+<p class="post_cqb_answer">Configure um leitor de referência, salve os parâmetros em arquivo e use a função de criar código de barras do EZConfig para gerar o código de clonagem. Ao bipar esse código em outro leitor compatível, ele passa a ter os mesmos ajustes, sem repetir o trabalho manual.</p>
+<p>O manual de leitores da Honeywell descreve que o EZConfig permite salvar os parâmetros programados em arquivo e abri-los depois, e também criar um único código de barras com a configuração. Em um guia de integração para coletores, a sequência de menus aparece como File, Save As (para guardar em um arquivo EXM) e File, Create EZConfig Bar Code, com a revisão do código na tela antes de imprimir ou bipar direto do monitor. Os nomes exatos dos menus podem variar entre versões, então confira na sua tela.</p>
+<p>Um fluxo seguro para frotas é o seguinte. Restaure os padrões do leitor de referência, aplique só os parâmetros necessários, teste a leitura com os códigos reais da operação e salve o arquivo com um nome que inclua a data e a finalidade. Só depois gere o código de clonagem. Com isso você guarda duas coisas: o arquivo, que serve de backup editável, e o código, que serve de distribuição rápida. Se algum leitor novo se comportar diferente, o arquivo mostra o que mudou.</p>
+<p>Um exemplo de configuração útil para sistemas que esperam uma linha por leitura é a adição de retorno de carro e quebra de linha como terminação. A página oficial do 8675i mostra exatamente esse ajuste para o uso com coletores de voz, com a sequência de restaurar padrões e depois aplicar o sufixo. Erro comum: gerar o código de clonagem antes de testar. Se a configuração tiver um parâmetro errado, você terá multiplicado o erro por toda a frota. Consulte também outros <a href="https://www.canalqb.com.br/search?q=codigo+de+barras" target="_blank" rel="noopener noreferrer">conteúdos sobre código de barras</a> do canal para validar os tipos que o seu sistema lê.</p>
+
+<h2>E se o EZConfig não detectar o leitor?</h2>
+<p class="post_cqb_answer">Comece pelo básico físico: cabo de dados, outra porta USB e leitor ligado. Depois confirme o modo de interface do leitor, porque emulação de teclado e emulação serial se comportam de formas diferentes no EZConfig, e a emulação serial pode exigir um driver da Honeywell.</p>
+<p>A causa mais frequente é banal: cabos apenas de carga, sem fios de dados, ou portas de hub sem energia suficiente. Teste com o cabo original, ligado direto à porta do computador. Se o leitor tem modo de interface configurável, lembre que um leitor em emulação de teclado pode não se anunciar para o EZConfig do mesmo jeito que um em emulação serial. O post anterior mencionava um parâmetro de ativação de detecção e um driver serial específico, com números de artigos da Honeywell; como não consegui abrir esses artigos nesta verificação, essas orientações ficam marcadas como <strong>{verificar}</strong> e você deve confirmá-las na base de conhecimento oficial antes de aplicá-las.</p>
+<ul class="post_cqb_checklist">
+<li><i class="fas fa-square-check" style="color:#28a745" aria-hidden="true"></i> <span>Trocar o cabo e testar outra porta USB direta, sem hub.</span></li>
+<li><i class="fas fa-square-check" style="color:#28a745" aria-hidden="true"></i> <span>Abrir o EZConfig pelo atalho correto e só então ligar o leitor.</span></li>
+<li><i class="fas fa-square-check" style="color:#28a745" aria-hidden="true"></i> <span>Verificar no Gerenciador de Dispositivos se aparece uma porta COM ou um dispositivo HID novo ao conectar.</span></li>
+<li><i class="fas fa-square-check" style="color:#28a745" aria-hidden="true"></i> <span>Confirmar com a documentação do modelo qual modo de interface está ativo.</span></li>
 </ul>
-<p>Feito isso, desconecte e reconecte o USB e abra o EZConfig de novo pelo atalho correto. O scanner deve aparecer na lista de dispositivos conectados em poucos segundos.</p>
+<p>Se o leitor aparece no Gerenciador de Dispositivos mas não no EZConfig, o problema é de comunicação ou de modo; se não aparece em lugar nenhum, o problema é físico ou de energia. Esse corte simples economiza tempo. Para casos que fogem do roteiro, o <a href="https://www.canalqb.com.br/search?q=scanner+honeywell" target="_blank" rel="noopener noreferrer">arquivo de posts sobre scanners Honeywell</a> do @CanalQb reúne outros diagnósticos.</p>
 
-<section class="post_faq_container" aria-label="Perguntas Frequentes">
-<h2 class="post_faq_title"><i class="fas fa-circle-question" aria-hidden="true"></i> Perguntas Frequentes</h2>
-
-<details class="post_faq_item">
-<summary class="post_faq_question"><i class="fas fa-question-circle" aria-hidden="true"></i> O EZConfig for Scanning é gratuito?</summary>
-<div class="post_faq_answer"><p>Sim. O EZConfig é um utilitário de suporte distribuído gratuitamente pela Honeywell no portal oficial de software — não exige licença paga nem assinatura para baixar e instalar. Qualquer site cobrando pelo download não é a fonte oficial. Você encontra o arquivo pelo encurtado https://canalqb.com.br/?c=ezconfig4_5_68 ou navegando pelo <a href="https://hsmftp.honeywell.com/" target="_blank" rel="noopener noreferrer">portal da Honeywell</a>.</p></div>
-</details>
-
-<details class="post_faq_item">
-<summary class="post_faq_question"><i class="fas fa-question-circle" aria-hidden="true"></i> O EZConfig funciona no Windows 11?</summary>
-<div class="post_faq_answer"><p>Funciona. A versão 4.x roda dentro do navegador — Edge, Chrome, Internet Explorer e Firefox são os homologados — então o que manda é o navegador estar com a permissão de acesso a arquivos locais (o atalho do instalador cuida disso), não a versão do Windows. Para os recursos de porta serial (TRMUSB130), o HSM USB Serial Driver é o mesmo do Windows 10. Se quiser garantir comportamento estável, siga a instalação limpa deste guia.</p></div>
-</details>
-
-<details class="post_faq_item">
-<summary class="post_faq_question"><i class="fas fa-question-circle" aria-hidden="true"></i> Preciso de conta Honeywell para baixar o EZConfig?</summary>
-<div class="post_faq_answer"><p>Não. O portal de download é aberto: você entra em hsmftp.honeywell.com, navega até Tools and Utilities e baixa o EZConfig sem login. A conta só é útil para abrir chamados de suporte no SPS Community, como o <a href="https://sps-support.honeywell.com/s/article/Where-can-EZConfig-for-Scanning-be-downloaded" target="_blank" rel="noopener noreferrer">artigo oficial 000055083</a> que documenta o download.</p></div>
-</details>
-
-<details class="post_faq_item">
-<summary class="post_faq_question"><i class="fas fa-question-circle" aria-hidden="true"></i> O que é um cloning barcode e por que gerar um?</summary>
-<div class="post_faq_answer"><p>É um código de barras que carrega dentro de si a configuração completa do scanner que o gerou. Ao bipar esse código em outro leitor compatível, ele assume a mesma configuração — ideal para padronizar uma frota inteira sem configurar unidade por unidade. No EZConfig, você configura um leitor do jeito certo e gera o cloning barcode para replicar nos demais; é mais rápido e menos propenso a erro humano do que repetir cada ajuste manualmente.</p></div>
-</details>
-
-<details class="post_faq_item">
-<summary class="post_faq_question"><i class="fas fa-question-circle" aria-hidden="true"></i> Como resolvo o erro "EZCS configuration has been corrupted"?</summary>
-<div class="post_faq_answer"><p>Esse erro indica que os arquivos locais de configuração do EZConfig corromperam — geralmente depois de abrir o HTML direto pelo Chrome sem a flag. A solução é a instalação limpa: feche todo o Chrome pelo Gerenciador de Tarefas, desinstale o EZConfig em Configurações, reinicie o PC, baixe a 4.5.68 de novo e instale como administrador. Depois, abra sempre pelo atalho criado pelo instalador — a seção "Como carregar o EZConfig corretamente no navegador" deste guia traz o passo a passo completo.</p></div>
-</details>
-
-<details class="post_faq_item">
-<summary class="post_faq_question"><i class="fas fa-question-circle" aria-hidden="true"></i> O EZConfig substitui o Visual Xpress?</summary>
-<div class="post_faq_answer"><p>Sim. O EZConfig for Scanning é o sucessor oficial do Visual Xpress e mantém compatibilidade total com os perfis criados no programa antigo — você pode carregar uma configuração gerada no Visual Xpress no EZConfig sem conversão. A Honeywell recomenda a migração completa, mantendo o Visual Xpress apenas para equipamentos muito antigos já fora da lista de suporte.</p></div>
-</details>
+<section id="erros-solucoes" class="post_cqb_quickfix" aria-label="Erros e soluções">
+<h2><i class="fas fa-triangle-exclamation" style="color:#d32f2f" aria-hidden="true"></i> Erros e Soluções</h2>
+<p>Os cinco erros abaixo aparecem com o texto exato exibido pelo EZConfig ou pelo Windows. Em cada cartão você encontra a causa provável, a correção em passos curtos e a medida de prevenção para não repetir o problema na próxima instalação.</p>
+<div class="post_cqb_erro_card">
+<h3><i class="fas fa-circle-xmark" style="color:#d32f2f" aria-hidden="true"></i> Unable to load the configuration file, Application may not work as desired</h3>
+<p><strong>Causa:</strong> o Chrome bloqueou a leitura dos arquivos locais de configuração porque foi aberto sem o parâmetro de acesso a arquivos.</p>
+<p><strong>Solução:</strong> finalize todos os processos chrome.exe no Gerenciador de Tarefas e abra o EZConfig pelo atalho do instalador. Se o atalho não existir, siga a seção de atalho manual com perfil separado.</p>
+<p><strong>Prevenção:</strong> nunca abra o HTML do EZConfig com duplo clique na pasta; use sempre o atalho.</p>
+</div>
+<div class="post_cqb_erro_card">
+<h3><i class="fas fa-circle-xmark" style="color:#d32f2f" aria-hidden="true"></i> Please close running instances of Chrome and re-launch Chrome with '--allow-file-access-from-files' parameter</h3>
+<p><strong>Causa:</strong> há processos do Chrome ativos que impedem o novo parâmetro de valer, ou o atalho do instalador não foi criado.</p>
+<p><strong>Solução:</strong> encerre o Chrome por completo e reabra pelo atalho; se o ícone não existir, reinstale como administrador para o instalador recriar o atalho.</p>
+<p><strong>Prevenção:</strong> instale sempre com o Chrome fechado e com direitos de administrador.</p>
+</div>
+<div class="post_cqb_erro_card">
+<h3><i class="fas fa-circle-xmark" style="color:#d32f2f" aria-hidden="true"></i> EZCS configuration has been corrupted, request you to uninstall and install it again</h3>
+<p><strong>Causa:</strong> os arquivos locais de configuração ficaram inconsistentes depois de aberturas repetidas sem o parâmetro correto.</p>
+<p><strong>Solução:</strong> desinstale o EZConfig, reinicie o computador, baixe o instalador de novo e instale como administrador. Reinstalar por cima não corrige.</p>
+<p><strong>Prevenção:</strong> guarde uma cópia do ZIP original e do arquivo de configuração exportado do leitor.</p>
+</div>
+<div class="post_cqb_erro_card">
+<h3><i class="fas fa-circle-xmark" style="color:#d32f2f" aria-hidden="true"></i> O Windows protegeu seu PC (SmartScreen)</h3>
+<p><strong>Causa:</strong> o instalador não tem reputação suficiente para o filtro, o que costuma ocorrer com utilitários de nicho.</p>
+<p><strong>Solução:</strong> confirme a origem oficial do arquivo, verifique no VirusTotal e calcule o hash; depois use Mais informações e Executar assim mesmo, se o resultado for limpo.</p>
+<p><strong>Prevenção:</strong> baixe sempre do portal da Honeywell e registre o hash da versão que funcionou.</p>
+</div>
+<div class="post_cqb_erro_card">
+<h3><i class="fas fa-circle-xmark" style="color:#d32f2f" aria-hidden="true"></i> Allow Blocked Content (barra de aviso do Internet Explorer)</h3>
+<p><strong>Causa:</strong> o Internet Explorer bloqueia o conteúdo ativo da página local; o integrador que documenta o VuQuest informa que essa barra aparece só nesse navegador.</p>
+<p><strong>Solução:</strong> clique em Allow Blocked Content na barra de aviso e prossiga com a conexão ao dispositivo.</p>
+<p><strong>Prevenção:</strong> em equipamento novo, prefira abrir pela variante indicada para Chrome, evitando o Internet Explorer.</p>
+</div>
 </section>
 
-<section class="post_refs">
-<h2><i class="fas fa-book" aria-hidden="true"></i> Fontes e Referências</h2>
-<ul>
-<li><a href="https://sps-support.honeywell.com/s/article/Where-can-EZConfig-for-Scanning-be-downloaded" target="_blank" rel="noopener noreferrer">Honeywell SPS — Artigo 000055083: Where can EZConfig for Scanning be downloaded?</a> (fonte oficial das versões, compatibilidade e notas)</li>
-<li><a href="https://hsmftp.honeywell.com/" target="_blank" rel="noopener noreferrer">Portal oficial de software da Honeywell (hsmftp.honeywell.com)</a> — download atual de EZConfig e drivers</li>
-<li>Tutorial oficial de introdução ao EZConfig — Artigo 000052779 e menu Help do próprio EZConfig</li>
-<li>HSM USB Serial Driver — Artigo 000022739 da Honeywell (necessário para TRMUSB130)</li>
-<li>Leituras do @CanalQb: <a href="https://www.canalqb.com.br/search?q=ezconfig" target="_blank" rel="noopener noreferrer">EZConfig</a>, <a href="https://www.canalqb.com.br/search?q=honeywell+8675i" target="_blank" rel="noopener noreferrer">Honeywell 8675i</a> e <a href="https://www.canalqb.com.br/search?q=impressao+de+etiquetas" target="_blank" rel="noopener noreferrer">impressão de etiquetas</a></li>
-</ul>
-</section>
-
+<h2>Perguntas frequentes</h2>
+<div class="post_cqb_faq_container">
+<details class="post_cqb_faq_item">
+<summary class="post_cqb_faq_question"><i class="fas fa-circle-question" aria-hidden="true"></i> O EZConfig for Scanning é gratuito?</summary>
+<div class="post_cqb_faq_answer">A própria Honeywell descreveu a ferramenta como gratuita para configuração de leitores, e ela é baixada pela página de cada produto. Você não deve pagar para obter o arquivo. O que existe é um cadastro obrigatório no portal e a instalação do Download Manager. Se um site cobrar pelo programa, desconfie, e consulte também as <a href="https://www.canalqb.com.br/search?q=ezconfig" target="_blank" rel="noopener noreferrer">notas do canal sobre o EZConfig</a> para confirmar o caminho oficial de download.</div>
+</details>
+<details class="post_cqb_faq_item">
+<summary class="post_cqb_faq_question"><i class="fas fa-circle-question" aria-hidden="true"></i> Preciso de conta Honeywell para baixar o instalador?</summary>
+<div class="post_cqb_faq_answer">Sim, segundo a documentação oficial do 8675i, que manda criar uma conta caso você ainda não tenha e instalar o Honeywell Download Manager antes de baixar o EZConfig. O cadastro pede dados básicos e leva poucos minutos. Guarde o login, porque o firmware dos leitores também fica no mesmo portal, e você voltará a ele. Veja outros <a href="https://www.canalqb.com.br/search?q=honeywell" target="_blank" rel="noopener noreferrer">guias de Honeywell</a> no @CanalQb para organizar os arquivos.</div>
+</details>
+<details class="post_cqb_faq_item">
+<summary class="post_cqb_faq_question"><i class="fas fa-circle-question" aria-hidden="true"></i> Posso usar o Edge em vez do Chrome para abrir o EZConfig?</summary>
+<div class="post_cqb_faq_answer">É possível que funcione, porque o Edge também é baseado em Chromium e aceita o mesmo parâmetro de acesso a arquivos locais, conforme documentação de um especialista em segurança de navegadores. Mesmo assim, o instalador cria atalho pensado para o Chrome, e a combinação mais testada pelos integradores é essa. Teste o Edge em uma máquina separada e anote o resultado, ou consulte os <a href="https://www.canalqb.com.br/search?q=chrome+edge" target="_blank" rel="noopener noreferrer">posts sobre navegadores</a> do canal.</div>
+</details>
+<details class="post_cqb_faq_item">
+<summary class="post_cqb_faq_question"><i class="fas fa-circle-question" aria-hidden="true"></i> Ativar --allow-file-access-from-files deixa o computador inseguro?</summary>
+<div class="post_cqb_faq_answer">Reduz uma proteção do navegador, e por isso o risco depende de como você usa a janela aberta com o parâmetro. Se ela for usada só para o EZConfig, com perfil separado, sem login e sem navegar em sites, o risco prático é pequeno. Usar o Chrome diário com o parâmetro ligado é a prática que deve ser evitada. Veja mais cuidados em <a href="https://www.canalqb.com.br/search?q=seguranca+navegador" target="_blank" rel="noopener noreferrer">segurança de navegador</a> e escolha o isolamento sempre que puder.</div>
+</details>
+<details class="post_cqb_faq_item">
+<summary class="post_cqb_faq_question"><i class="fas fa-circle-question" aria-hidden="true"></i> O que é o código de barras de clonagem do EZConfig?</summary>
+<div class="post_cqb_faq_answer">É um código gerado pelo EZConfig que carrega os parâmetros definidos em um leitor. Quando outro leitor compatível o bipa, ele aplica esses ajustes, e isso padroniza uma frota inteira sem abrir o programa em cada equipamento. Antes de distribuir, teste o resultado em um leitor de verificação, porque um erro no código se replica para todos. Para entender os tipos de código lidos, veja <a href="https://www.canalqb.com.br/search?q=codigo+de+barras" target="_blank" rel="noopener noreferrer">código de barras</a> no blog.</div>
+</details>
+</div>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "EZConfig for Scanning: configure seu scanner Honeywell no PC",
-  "description": "Guia do EZConfig for Scanning 4.5.68 da Honeywell: download seguro, dispositivos compatíveis como o 8675i, correção do erro do Chrome e o falso positivo do antivírus explicado.",
-  "author": {"@type": "Person", "name": "@CanalQb", "url": "https://canalqb.com.br"},
-  "publisher": {
-    "@type": "Organization", "name": "@CanalQb", "url": "https://canalqb.com.br",
-    "logo": {"@type": "ImageObject", "url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgAppgdjbwBxn27tGUch6DJBXRrlOAwk1V0ZTtHvEvlt0HoVsARJSfJDizdDRlmkLwKSxSRzbknK5L3jVKs364oRzgozNeD0Vv2aky1vk2QzrJh-O_sgDQEUXJxw5XHtmFNsmI5iv_ITOJcDfW7k6XtoTE9RgJiKZDW6ZTK41oAjDh7smDJMTC9E1h4YOfm/s2560/CanalQb.png"}
-  },
-  "datePublished": "2026-09-30",
-  "dateModified": "2026-09-30",
-  "mainEntityOfPage": "https://canalqb.github.io/etiquetas-zebra/adicionais/honeywell/software/ezconfig-for-scanning.html",
-  "copyrightHolder": {"@type": "Person", "name": "@CanalQb"},
-  "license": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
-  "inLanguage": "pt-BR"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type": "Question", "name": "O EZConfig for Scanning é gratuito?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O EZConfig é um utilitário de suporte distribuído gratuitamente pela Honeywell no portal oficial de software — não exige licença paga nem assinatura para baixar e instalar. Qualquer site cobrando pelo download não é a fonte oficial."}},
-    {"@type": "Question", "name": "O EZConfig funciona no Windows 11?", "acceptedAnswer": {"@type": "Answer", "text": "Funciona. A versão 4.x roda dentro do navegador — Edge, Chrome, Internet Explorer e Firefox são os homologados — então o que manda é o navegador estar com a permissão de acesso a arquivos locais, garantida pelo atalho que o instalador cria."}},
-    {"@type": "Question", "name": "Preciso de conta Honeywell para baixar o EZConfig?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O portal de download é aberto: você entra em hsmftp.honeywell.com, navega até Tools and Utilities e baixa o EZConfig sem login. A conta só é útil para abrir chamados de suporte."}},
-    {"@type": "Question", "name": "O que é um cloning barcode e por que gerar um?", "acceptedAnswer": {"@type": "Answer", "text": "É um código de barras que carrega a configuração completa do scanner que o gerou. Ao bipar esse código em outro leitor compatível, ele assume a mesma configuração — ideal para padronizar uma frota sem configurar unidade por unidade."}},
-    {"@type": "Question", "name": "Como resolvo o erro EZCS configuration has been corrupted?", "acceptedAnswer": {"@type": "Answer", "text": "Esse erro indica que os arquivos locais de configuração do EZConfig corromperam. A solução é a instalação limpa: feche todo o Chrome pelo Gerenciador de Tarefas, desinstale o EZConfig, reinicie o PC, baixe a 4.5.68 de novo, instale como administrador e use o atalho criado pelo instalador."}},
-    {"@type": "Question", "name": "O EZConfig substitui o Visual Xpress?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O EZConfig for Scanning é o sucessor oficial do Visual Xpress e mantém compatibilidade total com os perfis criados no programa antigo, sem necessidade de conversão."}}
-  ]
-}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"O EZConfig for Scanning é gratuito?","acceptedAnswer":{"@type":"Answer","text":"A Honeywell descreve a ferramenta como gratuita para configuração de leitores. O que existe é um cadastro obrigatório no portal e a instalação do Download Manager. Se um site cobrar pelo programa, desconfie."}},
+{"@type":"Question","name":"Preciso de conta Honeywell para baixar o instalador?","acceptedAnswer":{"@type":"Answer","text":"Sim, segundo a documentação oficial do 8675i, que manda criar uma conta e instalar o Honeywell Download Manager antes de baixar o EZConfig."}},
+{"@type":"Question","name":"Posso usar o Edge em vez do Chrome para abrir o EZConfig?","acceptedAnswer":{"@type":"Answer","text":"É possível, pois o Edge baseado em Chromium aceita o mesmo parâmetro de acesso a arquivos locais, mas o instalador cria atalho pensado para o Chrome. Teste o Edge em uma máquina separada."}},
+{"@type":"Question","name":"Ativar --allow-file-access-from-files deixa o computador inseguro?","acceptedAnswer":{"@type":"Answer","text":"Reduz uma proteção do navegador. Usado só para o EZConfig, com perfil separado e sem navegar na internet, o risco prático é pequeno. Evite ligar o parâmetro no Chrome de uso diário."}},
+{"@type":"Question","name":"O que é o código de barras de clonagem do EZConfig?","acceptedAnswer":{"@type":"Answer","text":"É um código gerado pelo EZConfig que carrega os parâmetros de um leitor. Ao ser bipado em outro leitor compatível, aplica os mesmos ajustes. Teste antes de distribuir para toda a frota."}}
+]}
 </script>
 
-<div class="post_cta">
-<p style="margin:0 0 12px;font-weight:600;color:var(--fg)"><i class="fas fa-bell" aria-hidden="true"></i> Gostou do guia? Tem mais no canal:</p>
-<a class="btn" href="https://www.youtube.com/channel/UCdOA_1KzXHIp3gmVyyYv2sg" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i> Assistir @CanalQb no YouTube</a>
-<p style="margin:12px 0 0;font-size:.9rem;color:var(--fg2)">Este guia faz parte do app <strong>CanalQb Impressão em Zebras</strong> — abra o menu Adicionais para ver também o catálogo de comandos do scanner Honeywell 8675i.</p>
+<div class="post_cqb_cta">
+<p style="margin:0 0 12px;font-weight:600"><i class="fas fa-bell" aria-hidden="true"></i> Gostou do guia? Tem mais conteúdo no canal.</p>
+<a class="post_cqb_btn" href="https://www.youtube.com/channel/UCdOA_1KzXHIp3gmVyyYv2sg" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i> Assistir @CanalQb no YouTube</a>
+<p style="margin:14px 0 0;font-size:.85rem">Este conteúdo é informativo e não constitui aconselhamento jurídico; informação regulatória deve ser conferida na legislação vigente em dezembro de 2026. Panorama global de privacidade: <a href="https://iapp.org/resources/global-privacy-directory" target="_blank" rel="noopener noreferrer">diretório da IAPP</a>.</p>
 </div>
 
-<p class="post_assinatura">Feito com Master Rules Claude v9.0 — revisão estrutural v8.5 · @CanalQb 2026</p>
-
+<section class="post_cqb_refs" aria-label="Fontes e referências">
+<h2><i class="fas fa-book" aria-hidden="true"></i> Fontes e Referências</h2>
+<ul>
+<li><a href="https://help.honeywellaidc.com/Hardware/en-us/Content/Peripherals/8675i_Scanner.html" target="_blank" rel="noopener noreferrer">Honeywell Voice Solutions Help: 8675i Wearable Scanner</a>, consultado em 06/12/2026 (conta, Download Manager, firmware, terminação).</li>
+<li><a href="https://docs.hidglobal.com/workforceid/content/vm_intgr/configuring_honeywell_vuquest_3330g_id_scan.htm" target="_blank" rel="noopener noreferrer">HID Global: configuração do Honeywell VuQuest 3330g</a>, consultado em 06/12/2026 (caminho de download, variante para Chrome, barra do IE).</li>
+<li><a href="https://textslashplain.com/2019/10/09/navigating-to-file-urls/" target="_blank" rel="noopener noreferrer">Text/Plain: Restrictions on File URLs</a>, consultado em 06/12/2026 (parâmetro de acesso a arquivos no Chromium e no Edge).</li>
+<li><a href="https://blogs.vmware.com/euc/?p=14920" target="_blank" rel="noopener noreferrer">VMware EUC: fluxo de códigos de barras com EZConfig</a>, consultado em 06/12/2026 (menus de salvar e criar código).</li>
+<li><a href="https://barcodesinc.com/news/honeywell-introduces-new-ezconfig-for-scanning-v4-1" target="_blank" rel="noopener noreferrer">Barcodes Inc.: Honeywell introduz o EZConfig for Scanning 4.1</a>, consultado em 06/12/2026 (ferramenta gratuita).</li>
+<li><a href="https://sps-support.honeywell.com/s/article/Where-can-EZConfig-for-Scanning-be-downloaded" target="_blank" rel="noopener noreferrer">Honeywell SPS: Where can EZConfig for Scanning be downloaded?</a> A página não carregou na verificação de 06/12/2026; versões e compatibilidade devem ser conferidas nela.</li>
+</ul>
+</section>
+<p class="post_cqb_sign">Feito com Master Rules Claude v9.6</p>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"EZConfig for Scanning: instale e corrija erros no Windows","description":"EZConfig for Scanning no Windows: baixe, instale, corrija o erro do Chrome e configure o Honeywell 8675i com segurança, passo a passo.","author":{"@type":"Person","name":"@CanalQb","url":"https://canalqb.com.br"},"publisher":{"@type":"Organization","name":"@CanalQb","url":"https://canalqb.com.br","logo":{"@type":"ImageObject","url":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgQqQK5vPHrMLTMD42SkDCIJZojTKLFr5-gMjGHx2QTPbPIlY73-r3tUI0DrC_aa5mEmwv86EprkDl-_O4qnvumUteY9lZtODQdpMiIsW4L5InwdXKMsi8BkDeQWeTiSlX-bYBNE5XescSKmE5ZOi2SPWzbGRXiwzRzy7WF-AitD10pLejjoj21Gi1thncR/s1600/image.png"}},"datePublished":"2026-12-06","dateModified":"2026-12-06","mainEntityOfPage":"https://canalqb.com.br/ezconfig-for-scanning-instale-e-corrija-erros-no-windows","copyrightHolder":{"@type":"Person","name":"@CanalQb"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","inLanguage":"pt-BR"}
+</script>
 <script>
-(function () {
-  'use strict';
-  /* Reading Progress Bar */
-  var bar = document.getElementById('post_progress');
-  function atualizaBarra() {
-    if (!bar) return;
-    var h = document.documentElement;
-    var max = h.scrollHeight - h.clientHeight;
-    var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
-    bar.style.width = pct + '%';
-  }
-  window.addEventListener('scroll', atualizaBarra, { passive: true });
-  atualizaBarra();
-
-  /* Toast (sem alert — regra @CanalQb) */
-  var toast = document.createElement('div');
-  toast.className = 'post_toast';
-  toast.setAttribute('role', 'status');
-  toast.setAttribute('aria-live', 'polite');
-  document.body.appendChild(toast);
-  var toastTimer = null;
-  function showToast(msg) {
-    toast.textContent = msg;
-    toast.classList.add('post_toast_show');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove('post_toast_show'); }, 2200);
-  }
-
-  /* Botao Copiar em cada code block/terminal */
-  document.querySelectorAll('.post_cqb_codeblock, .post_cqb_terminal').forEach(function (bloco) {
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'post_copy_btn';
-    btn.setAttribute('aria-label', 'Copiar comando');
-    btn.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i> Copiar';
-    bloco.appendChild(btn);
-    btn.addEventListener('click', function () {
-      var alvo = bloco.getAttribute('data-copy');
-      var texto = alvo !== null ? alvo : bloco.innerText.replace(/\s*Copiar\s*$/, '');
-      function ok() { showToast('Comando copiado — cole no PowerShell ou no campo indicado.'); }
-      function falha() { showToast('Não consegui copiar automaticamente — selecione e copie manualmente.'); }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(texto).then(ok, function () {
-          fallback();
-        });
-      } else { fallback(); }
-      function fallback() {
-        try {
-          var ta = document.createElement('textarea');
-          ta.value = texto;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          var okDoc = document.execCommand('copy');
-          ta.remove();
-          if (okDoc) { ok(); } else { falha(); }
-        } catch (e) { falha(); }
-      }
-    });
-  });
+(function(){
+'use strict';
+var bar=document.getElementById('post_cqb_progress');
+function prog(){if(!bar)return;var h=document.documentElement;var m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?(h.scrollTop/m)*100:0)+'%';}
+window.addEventListener('scroll',prog,{passive:true});prog();
+var toast=document.createElement('div');toast.className='post_cqb_toast';toast.setAttribute('role','status');document.body.appendChild(toast);
+var tt=null;
+function showToast(msg){toast.textContent=msg;toast.classList.add('post_cqb_toast_show');if(tt)clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('post_cqb_toast_show');},2200);}
+document.querySelectorAll('.post_cqb_codeblock').forEach(function(b){
+var btn=document.createElement('button');btn.type='button';btn.className='post_copy_btn';btn.setAttribute('aria-label','Copiar comando');btn.textContent='Copiar';b.appendChild(btn);
+btn.addEventListener('click',function(){
+var t=b.getAttribute('data-copy')||b.innerText.replace(/\s*Copiar\s*$/,'');
+function ok(){showToast('Comando copiado.');}
+function no(){showToast('Não foi possível copiar; selecione manualmente.');}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,no);}else{no();}
+});
+});
 })();
 </script>
 </body>
